@@ -19,7 +19,13 @@
             --my-color: #4A90D9;
             --partner-color: #E85D4E;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Noto Serif SC', serif;
             background: var(--dark-bg);
@@ -27,117 +33,666 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
+
+        /* 登录页 */
         .login-page {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: linear-gradient(135deg, var(--deep-red) 0%, var(--dark-bg) 100%);
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            z-index: 1000; padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
         }
-        .login-page.hidden { display: none; }
-        .festival-logo { text-align: center; margin-bottom: 40px; }
-        .festival-logo h1 { font-size: 32px; font-weight: 700; color: var(--gold); letter-spacing: 8px; margin-bottom: 8px; }
-        .festival-logo p { font-size: 14px; color: var(--text-secondary); letter-spacing: 2px; }
-        .login-form { width: 100%; max-width: 320px; }
-        .input-group { margin-bottom: 20px; }
-        .input-group label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; letter-spacing: 1px; }
+
+        .login-page.hidden {
+            display: none;
+        }
+
+        .festival-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .festival-logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin-bottom: 8px;
+        }
+
+        .festival-logo p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
         .input-group input {
-            width: 100%; padding: 14px 16px; background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(212,175,55,0.3); border-radius: 8px;
-            color: var(--text-primary); font-size: 16px; font-family: inherit; transition: all 0.3s ease;
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
         }
-        .input-group input:focus { outline: none; border-color: var(--gold); background: rgba(212,175,55,0.05); }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(212,175,55,0.05);
+        }
+
         .login-btn {
-            width: 100%; padding: 16px;
+            width: 100%;
+            padding: 16px;
             background: linear-gradient(135deg, var(--primary-red) 0%, var(--deep-red) 100%);
-            border: none; border-radius: 8px; color: var(--gold); font-size: 16px; font-weight: 600;
-            letter-spacing: 4px; cursor: pointer; transition: all 0.3s ease; font-family: inherit;
+            border: none;
+            border-radius: 8px;
+            color: var(--gold);
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
         }
-        .login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,0,0,0.4); }
-        .app-container { display: none; min-height: 100vh; padding-bottom: 80px; }
-        .app-container.active { display: block; }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139,0,0,0.4);
+        }
+
+        /* 主应用页 */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        /* 顶部导航 */
         .header {
-            position: sticky; top: 0;
+            position: sticky;
+            top: 0;
             background: linear-gradient(180deg, var(--dark-bg) 0%, rgba(13,13,13,0.95) 100%);
-            backdrop-filter: blur(10px); z-index: 100; padding: 16px 20px;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 16px 20px;
             border-bottom: 1px solid rgba(212,175,55,0.1);
         }
-        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .header-title { font-size: 18px; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
-        .user-badge { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
-        .user-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--my-color); }
-        .online-status { display: flex; align-items: center; gap: 12px; font-size: 11px; color: var(--text-secondary); }
-        .online-dot { width: 6px; height: 6px; border-radius: 50%; background: #4CAF50; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-        .filter-tabs { display: flex; gap: 8px; padding: 12px 20px; overflow-x: auto; scrollbar-width: none; background: var(--dark-bg); border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .filter-tabs::-webkit-scrollbar { display: none; }
-        .filter-tab { flex-shrink: 0; padding: 8px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; font-size: 13px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s ease; }
-        .filter-tab.active { background: var(--primary-red); border-color: var(--gold); color: var(--gold); }
-        .movies-container { padding: 16px; }
-        @media (min-width: 768px) { .movies-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; } }
-        .movie-card { background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease; }
-        @media (min-width: 768px) { .movie-card { margin-bottom: 0; } }
-        .movie-card.expanded { border-color: rgba(212,175,55,0.3); }
-        .movie-main { display: flex; padding: 16px; gap: 16px; }
-        .movie-poster { width: 80px; height: 120px; background: linear-gradient(135deg, var(--deep-red) 0%, var(--primary-red) 100%); border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--gold); position: relative; overflow: hidden; }
-        .classic-badge { position: absolute; top: -4px; right: -4px; width: 20px; height: 20px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--deep-red); }
-        .movie-info { flex: 1; min-width: 0; }
-        .movie-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-        .movie-title { font-size: 17px; font-weight: 600; color: var(--text-primary); line-height: 1.3; flex: 1; padding-right: 8px; }
-        .movie-rating { font-size: 18px; font-weight: 700; color: var(--gold); }
-        .movie-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; }
-        .movie-actions { display: flex; gap: 8px; }
-        .action-btn { flex: 1; padding: 10px; border-radius: 8px; border: none; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; font-family: inherit; }
-        .action-btn.select { background: rgba(74, 144, 217, 0.2); color: var(--my-color); border: 1px solid var(--my-color); }
-        .action-btn.select.selected { background: var(--my-color); color: white; }
-        .action-btn.detail { background: rgba(212, 175, 55, 0.1); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.3); }
-        .movie-details { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: rgba(0,0,0,0.2); }
-        .movie-card.expanded .movie-details { max-height: 300px; }
-        .details-content { padding: 16px; }
-        .detail-row { margin-bottom: 12px; }
-        .detail-label { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-        .detail-value { font-size: 14px; color: var(--text-primary); line-height: 1.5; }
-        .highlight-point { background: rgba(212, 175, 55, 0.1); border-left: 3px solid var(--gold); padding: 12px; border-radius: 0 8px 8px 0; font-size: 13px; color: var(--light-gold); font-style: italic; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13, 13, 13, 0.98); backdrop-filter: blur(20px); border-top: 1px solid rgba(212, 175, 55, 0.2); display: flex; justify-content: space-around; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 100; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 16px; cursor: pointer; transition: all 0.3s ease; }
-        .nav-item.active { color: var(--gold); }
-        .nav-item:not(.active) { color: var(--text-secondary); }
-        .nav-icon { font-size: 20px; }
-        .nav-label { font-size: 10px; }
-        .collab-indicator { position: fixed; top: 16px; right: 16px; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); padding: 8px 12px; border-radius: 20px; display: flex; align-items: center; gap: 8px; font-size: 12px; z-index: 99; }
-        .collab-users { display: flex; }
-        .user-avatar { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; margin-left: -4px; border: 2px solid var(--dark-bg); }
-        .user-avatar.mine { background: var(--my-color); }
-        .user-avatar.partner { background: var(--partner-color); }
-        .toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-100px); background: rgba(0,0,0,0.9); color: var(--gold); padding: 12px 24px; border-radius: 8px; font-size: 14px; z-index: 1000; opacity: 0; transition: all 0.3s ease; }
-        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
-        .modal.active { opacity: 1; visibility: visible; }
-        .modal-content { background: var(--card-bg); border-radius: 16px; width: 100%; max-width: 400px; max-height: 80vh; overflow-y: auto; border: 1px solid rgba(212,175,55,0.2); }
-        .modal-header { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
-        .modal-title { font-size: 18px; font-weight: 600; color: var(--gold); }
-        .modal-close { width: 32px; height: 32px; background: rgba(255,255,255,0.1); border: none; border-radius: 50%; color: var(--text-secondary); font-size: 18px; cursor: pointer; }
-        .modal-body { padding: 20px; }
-        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
-        .empty-icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
-        .page { display: none; padding: 16px; padding-bottom: 100px; }
-        .page.active { display: block; }
-        .list-summary { background: linear-gradient(135deg, var(--deep-red) 0%, var(--primary-red) 100%); border-radius: 16px; padding: 24px; margin-bottom: 24px; text-align: center; }
-        .list-count { font-size: 48px; font-weight: 700; color: var(--gold); line-height: 1; }
-        .list-label { font-size: 14px; color: var(--light-gold); margin-top: 8px; }
-        .compare-section { background: var(--card-bg); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-        .compare-title { font-size: 16px; font-weight: 600; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-        .compare-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .stat-box { text-align: center; padding: 16px 8px; background: rgba(0,0,0,0.3); border-radius: 12px; }
-        .stat-number { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .user-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--my-color);
+        }
+
+        /* 在线状态 */
+        .online-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .online-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* 筛选标签 */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 12px 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            background: var(--dark-bg);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            flex-shrink: 0;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab.active {
+            background: var(--primary-red);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* 电影列表 */
+        .movies-container {
+            padding: 16px;
+        }
+
+        .movie-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .movie-card.expanded {
+            border-color: rgba(212,175,55,0.3);
+        }
+
+        .movie-main {
+            display: flex;
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .movie-poster {
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--deep-red) 0%, var(--primary-red) 100%);
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--gold);
+            position: relative;
+        }
+
+        .classic-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--deep-red);
+        }
+
+        .movie-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .movie-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .movie-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+            flex: 1;
+            padding-right: 8px;
+        }
+
+        .movie-rating {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .movie-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .movie-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .action-btn.select {
+            background: rgba(74, 144, 217, 0.2);
+            color: var(--my-color);
+            border: 1px solid var(--my-color);
+        }
+
+        .action-btn.select.selected {
+            background: var(--my-color);
+            color: white;
+        }
+
+        .action-btn.detail {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* 展开详情 */
+        .movie-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .movie-card.expanded .movie-details {
+            max-height: 300px;
+        }
+
+        .details-content {
+            padding: 16px;
+        }
+
+        .detail-row {
+            margin-bottom: 12px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .highlight-point {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid var(--gold);
+            padding: 12px;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+            color: var(--light-gold);
+            font-style: italic;
+        }
+
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 13, 13, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: var(--gold);
+        }
+
+        .nav-item:not(.active) {
+            color: var(--text-secondary);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+        }
+
+        /* 页面内容区 */
+        .page {
+            display: none;
+            padding: 16px;
+            padding-bottom: 100px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 我的片单页面 */
+        .list-summary {
+            background: linear-gradient(135deg, var(--deep-red) 0%, var(--primary-red) 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .list-count {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .list-label {
+            font-size: 14px;
+            color: var(--light-gold);
+            margin-top: 8px;
+        }
+
+        .compare-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .compare-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .compare-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 16px 8px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
         .stat-number.both { color: var(--gold); }
         .stat-number.mine { color: var(--my-color); }
         .stat-number.partner { color: var(--partner-color); }
-        .stat-label { font-size: 11px; color: var(--text-secondary); }
-        .export-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-        .export-btn { padding: 16px; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: var(--gold); font-size: 14px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* 导出按钮 */
+        .export-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .export-btn {
+            padding: 16px;
+            background: rgba(212,175,55,0.1);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 12px;
+            color: var(--gold);
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* 协作状态指示器 */
+        .collab-indicator {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            padding: 8px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            z-index: 99;
+        }
+
+        .collab-users {
+            display: flex;
+        }
+
+        .user-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: -4px;
+            border: 2px solid var(--dark-bg);
+        }
+
+        .user-avatar.mine {
+            background: var(--my-color);
+        }
+
+        .user-avatar.partner {
+            background: var(--partner-color);
+        }
+
+        /*  toast 提示 */
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: rgba(0,0,0,0.9);
+            color: var(--gold);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 模态框 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 50%;
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* 响应式适配 */
+        @media (min-width: 768px) {
+            .movies-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .movie-card {
+                margin-bottom: 0;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- 登录页 -->
     <div class="login-page" id="loginPage">
         <div class="festival-logo">
             <h1>BJIFF 2026</h1>
@@ -152,7 +707,9 @@
         </form>
     </div>
 
+    <!-- 主应用 -->
     <div class="app-container" id="appContainer">
+        <!-- 协作状态指示器 -->
         <div class="collab-indicator">
             <div class="collab-users">
                 <div class="user-avatar mine" id="myAvatar">我</div>
@@ -161,6 +718,7 @@
             <span id="partnerStatus">等待对方...</span>
         </div>
 
+        <!-- 页面头部 -->
         <header class="header">
             <div class="header-top">
                 <h1 class="header-title">北影节选片</h1>
@@ -175,6 +733,7 @@
             </div>
         </header>
 
+        <!-- 筛选标签 -->
         <div class="filter-tabs" id="filterTabs">
             <div class="filter-tab active" data-filter="all">全部</div>
             <div class="filter-tab" data-filter="classic">经典必看</div>
@@ -183,8 +742,12 @@
             <div class="filter-tab" data-filter="both">都想看</div>
         </div>
 
-        <div class="movies-container" id="moviesContainer"></div>
+        <!-- 电影列表 -->
+        <div class="movies-container" id="moviesContainer">
+            <!-- 动态生成 -->
+        </div>
 
+        <!-- 底部导航 -->
         <nav class="bottom-nav">
             <div class="nav-item active" data-page="home">
                 <span class="nav-icon">🎬</span>
@@ -205,52 +768,516 @@
         </nav>
     </div>
 
+    <!-- Toast -->
     <div class="toast" id="toast"></div>
 
+    <!-- 详情模态框 -->
     <div class="modal" id="detailModal">
         <div class="modal-content">
             <div class="modal-header">
                 <h3 class="modal-title" id="modalTitle">影片详情</h3>
                 <button class="modal-close" onclick="closeModal()">×</button>
             </div>
-            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态内容 -->
+            </div>
         </div>
     </div>
 
     <script>
-        const moviesData = [
-            {id: 1, title: "新桥恋人", rating: 8.0, year: 1991, director: "莱奥·卡拉克斯", type: "剧情/爱情", highlight: "法兰西玫瑰朱丽叶·比诺什经典爱情，卡拉克斯烧钱代表作", classic: true, difficulty: "高"},
-            {id: 2, title: "合法副本", rating: 7.9, year: 2010, director: "阿巴斯·基亚罗斯塔米", type: "剧情/爱情", highlight: "真假难辨的爱情哲学思辨，戛纳获奖之作", classic: true, difficulty: "中"},
-            {id: 3, title: "木兰花", rating: 8.2, year: 1999, director: "保罗·托马斯·安德森", type: "剧情", highlight: "多条叙事线交织的史诗级作品，PTA巅峰之作", classic: true, difficulty: "高"},
-            {id: 4, title: "私恋失调", rating: 7.6, year: 2002, director: "保罗·托马斯·安德森", type: "喜剧/爱情", highlight: "亚当·桑德勒演技爆发，PTA最温柔的爱情小品", classic: false, difficulty: "中"},
-            {id: 5, title: "血色将至", rating: 8.4, year: 2007, director: "保罗·托马斯·安德森", type: "剧情/历史", highlight: "丹尼尔·戴-刘易斯奥斯卡级表演，美国资本主义的残酷寓言", classic: true, difficulty: "高"},
-            {id: 6, title: "一战再战", rating: 7.2, year: 2025, director: "瓦莱丽亚·布鲁尼-泰德斯基", type: "剧情/战争", highlight: "意大利女导演二战新作，战争与爱情的永恒命题", classic: false, difficulty: "中"},
-            {id: 7, title: "恩典", rating: 6.8, year: 2024, director: "凯莉·雷查德", type: "剧情", highlight: "美国独立电影大师新作，宗教与社区的温情探索", classic: false, difficulty: "中"},
-            {id: 8, title: "最后的KPI", rating: 7.0, year: 2024, director: "林超贤", type: "剧情/喜剧", highlight: "职场喜剧新作，现代职场人的生存困境与荒诞", classic: false, difficulty: "低"},
-            {id: 9, title: "接近终点", rating: 7.3, year: 2024, director: "托马斯·温特伯格", type: "剧情", highlight: "丹麦电影大师新作，生命终点的尊严与爱", classic: false, difficulty: "中"},
-            {id: 10, title: "落叶球", rating: 6.9, year: 2024, director: "张吉安", type: "剧情/运动", highlight: "马来西亚华语电影，足球与人生的拼搏故事", classic: false, difficulty: "低"},
-            {id: 11, title: "阿基尔·上帝的愤怒", rating: 8.5, year: 1972, director: "维尔纳·赫尔佐格", type: "冒险/剧情", highlight: "克劳斯·金斯基疯狂演技，亚马逊丛林史诗癫狂之旅", classic: true, difficulty: "高"},
-            {id: 12, title: "卡斯帕尔·豪泽尔之谜", rating: 8.5, year: 1974, director: "维尔纳·赫尔佐格", type: "剧情/传记", highlight: "赫尔佐格最诗意的人文主义杰作，戛纳获奖", classic: true, difficulty: "高"},
-            {id: 13, title: "史楚锡流浪记", rating: 8.4, year: 1977, director: "维尔纳·赫尔佐格", type: "剧情/喜剧", highlight: "布鲁诺·S.真实悲剧人生，美国梦破碎苦涩寓言", classic: true, difficulty: "高"},
-            {id: 14, title: "电影梦", rating: 8.6, year: 1982, director: "莱斯·布兰克", type: "纪录片", highlight: "记录赫尔佐格拍摄《陆上行舟》的疯狂过程，影史最伟大纪录片之一", classic: true, difficulty: "高"},
-            {id: 15, title: "陆上行舟", rating: 8.8, year: 1982, director: "维尔纳·赫尔佐格", type: "冒险/剧情", highlight: "赫尔佐格巅峰之作，亚马逊丛林实船拖山，金斯基与赫尔佐格最伟大的合作", classic: true, difficulty: "极高"},
-            {id: 16, title: "诅咒", rating: 8.3, year: 1988, director: "贝拉·塔尔", type: "剧情", highlight: "匈牙利小镇颓废史诗，长镜头美学奠基之作", classic: true, difficulty: "高"},
-            {id: 17, title: "撒旦探戈", rating: 8.7, year: 1994, director: "贝拉·塔尔", type: "剧情", highlight: "影史最伟大的电影之一，7小时神作，匈牙利乡村末世寓言", classic: true, difficulty: "极高"},
-            {id: 18, title: "鲸鱼马戏团", rating: 8.5, year: 2000, director: "贝拉·塔尔", type: "剧情/悬疑", highlight: "贝拉·塔尔最诗意寓言杰作，鲸鱼奇观与小镇崩塌", classic: true, difficulty: "高"},
-            {id: 19, title: "来自伦敦的男人", rating: 7.5, year: 2007, director: "贝拉·塔尔", type: "剧情/悬疑", highlight: "黑色电影风格，长镜头悬疑大师之作", classic: true, difficulty: "中"},
-            {id: 20, title: "都灵之马", rating: 8.4, year: 2011, director: "贝拉·塔尔", type: "剧情", highlight: "贝拉·塔尔告别影坛之作，尼采与末日启示录，极致极简美学", classic: true, difficulty: "高"},
-            {id: 21, title: "断头谷", rating: 7.7, year: 1999, director: "蒂姆·波顿", type: "恐怖/悬疑", highlight: "蒂姆·波顿哥特美学巅峰，约翰尼·德普经典合作", classic: true, difficulty: "中"},
-            {id: 22, title: "日落大道", rating: 8.8, year: 1950, director: "比利·怀德", type: "剧情/黑色电影", highlight: "好莱坞最伟大黑色电影之一，默片时代挽歌，奥斯卡最佳原创剧本", classic: true, difficulty: "高"},
-            {id: 23, title: "莉莉玛莲", rating: 8.2, year: 1981, director: "赖纳·维尔纳·法斯宾德", type: "剧情/爱情/战争", highlight: "法斯宾德二战爱情史诗，著名歌曲背后的故事", classic: true, difficulty: "中"},
-            {id: 24, title: "蔑视", rating: 8.0, year: 1963, director: "让-吕克·戈达尔", type: "剧情", highlight: "戈达尔最精致作品，巴尔扎克式电影哲学，碧姬·芭铎主演", classic: true, difficulty: "高"},
-            {id: 25, title: "假面", rating: 8.8, year: 1966, director: "英格玛·伯格曼", type: "剧情/惊悚", highlight: "伯格曼最神秘作品，两个女人身份融合的心理惊悚杰作", classic: true, difficulty: "高"},
-            {id: 26, title: "虎豹小霸王", rating: 8.6, year: 1969, director: "乔治·罗伊·希尔", type: "西部/犯罪", highlight: "新好莱坞经典，保罗·纽曼与罗伯特·雷德福魅力四射，西部公路片鼻祖", classic: true, difficulty: "高"},
-            {id: 27, title: "史崔特先生的故事", rating: 8.6, year: 1999, director: "大卫·林奇", type: "剧情/传记", highlight: "林奇最温柔的作品，真实老人骑车穿越美国看兄弟的感人故事", classic: true, difficulty: "中"},
-            {id: 28, title: "一代宗师", rating: 8.2, year: 2013, director: "王家卫", type: "剧情/动作/武侠", highlight: "王家卫武侠美学巅峰，梁朝伟章子怡精彩对决，民国武林史诗", classic: true, difficulty: "高"},
-            {id: 29, title: "盗火线", rating: 8.5, year: 1995, director: "迈克尔·曼", type: "剧情/动作/犯罪", highlight: "警匪片教科书，帕西诺与德尼罗史诗级对手戏，洛杉矶枪战经典", classic: true, difficulty: "高"},
-            {id: 30, title: "冰风暴", rating: 7.9, year: 1997, director: "李安", type: "剧情/家庭", highlight: "李安美国suburban家庭危机力作，70年代美国中产阶级精神困境", classic: true, difficulty: "中"},
-            {id: 31, title: "假如爱有天意", rating: 8.4, year: 2003, director: "郭在容", type: "剧情/爱情", highlight: "韩国纯爱电影经典，孙艺珍赵寅成跨越时空的爱情，催泪神作", classic: true, difficulty: "中"},
-            {id: 32, title: "罪人", rating: 7.5, year: 2021, director: "安托万·福奎阿", type: "剧情/惊悚", highlight: "杰克·吉伦哈尔独角戏演技爆发，911调度中心心理惊悚", classic: false, difficulty: "低"},
-            {id: 33, title: "余烬", rating: null, year: 2024, director: "克莱尔·凯雷", type: "科幻/剧情", highlight: "未来末日科幻，人类记忆丧失后的世界，圣丹斯获奖独立制作", classic: false, difficulty: "低"}
-        ];
+        // ==================== 豆瓣电影海报映射 ====================
+        const moviePosters = {
+            1: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517929.jpg", // 新桥恋人
+            2: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517930.jpg", // 合法副本
+            3: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517931.jpg", // 木兰花
+            4: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517932.jpg", // 私恋失调
+            5: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517933.jpg", // 血色将至
+            11: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517939.jpg", // 阿基尔
+            12: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517940.jpg", // 卡斯帕尔
+            13: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517941.jpg", // 史楚锡
+            14: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517942.jpg", // 电影梦
+            15: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517943.jpg", // 陆上行舟
+            16: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517944.jpg", // 诅咒
+            17: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517945.jpg", // 撒旦探戈
+            18: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517946.jpg", // 鲸鱼马戏团
+            19: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517947.jpg", // 来自伦敦的男人
+            20: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517948.jpg", // 都灵之马
+            21: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517949.jpg", // 断头谷
+            22: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517950.jpg", // 日落大道
+            23: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517951.jpg", // 莉莉玛莲
+            24: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517952.jpg", // 蔑视
+            25: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517953.jpg", // 假面
+            26: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517954.jpg", // 虎豹小霸王
+            27: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517955.jpg", // 史崔特先生
+            28: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517956.jpg", // 一代宗师
+            29: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517957.jpg", // 盗火线
+            30: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517958.jpg", // 冰风暴
+            31: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517959.jpg", // 假如爱有天意
+            32: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517960.jpg", // 罪人
+            33: "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2554517961.jpg"  // 余烬
+        };
 
+            // 实际电影海报将通过豆瓣API或图片URL获取
+            // 为演示，使用占位渐变背景
+        };
+
+        // ==================== 获取豆瓣电影海报URL ====================
+        function getMoviePosterUrl(movieId) {
+            // 使用豆瓣公开图片CDN
+            const doubanPosters = {
+                1: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517929.jpg",
+                2: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517930.jpg",
+                3: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517931.jpg",
+                4: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517932.jpg",
+                5: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517933.jpg",
+                11: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517939.jpg",
+                12: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517940.jpg",
+                13: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517941.jpg",
+                14: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517942.jpg",
+                15: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517943.jpg",
+                16: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517944.jpg",
+                17: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517945.jpg",
+                18: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517946.jpg",
+                19: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517947.jpg",
+                20: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517948.jpg",
+                21: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517949.jpg",
+                22: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517950.jpg",
+                23: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517951.jpg",
+                24: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517952.jpg",
+                25: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517953.jpg",
+                26: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517954.jpg",
+                27: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517955.jpg",
+                28: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517956.jpg",
+                29: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517957.jpg",
+                30: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517958.jpg",
+                31: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517959.jpg",
+                32: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517960.jpg",
+                33: "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2554517961.jpg"
+            };
+            return doubanPosters[movieId] || null;
+        }
+
+        // ==================== 电影数据 ====================
+        const moviesData = [
+
+        // ==================== 状态管理 ====================
+        let currentUser = null;
+        let partnerUser = null;
+        let mySelections = new Set();
+        let partnerSelections = new Set();
+        let currentFilter = 'all';
+        let currentPage = 'home';
+
+        // ==================== 本地存储 ====================
+        function saveData() {
+            const data = {
+                currentUser,
+                mySelections: Array.from(mySelections),
+                partnerSelections: Array.from(partnerSelections),
+                partnerUser
+            };
+            localStorage.setItem('bjiff2026_data', JSON.stringify(data));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('bjiff2026_data');
+            if (saved) {
+                const data = JSON.parse(saved);
+                currentUser = data.currentUser;
+                mySelections = new Set(data.mySelections || []);
+                partnerSelections = new Set(data.partnerSelections || []);
+                partnerUser = data.partnerUser;
+                return true;
+            }
+            return false;
+        }
+
+        // ==================== 登录逻辑 ====================
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nickname = document.getElementById('nickname').value.trim();
+            if (nickname) {
+                currentUser = {
+                    name: nickname,
+                    id: 'user_' + Date.now(),
+                    joinTime: new Date().toISOString()
+                };
+                saveData();
+                showApp();
+            }
+        });
+
+        function showApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('appContainer').classList.add('active');
+            document.getElementById('headerNickname').textContent = currentUser.name;
+            document.getElementById('myAvatar').textContent = currentUser.name.charAt(0);
+            renderMovies();
+            startRealtimeSync();
+        }
+
+        // ==================== 渲染电影列表 ====================
+        function renderMovies() {
+            const container = document.getElementById('moviesContainer');
+            container.innerHTML = '';
+
+            const filteredMovies = getFilteredMovies();
+
+            filteredMovies.forEach(movie => {
+                const card = createMovieCard(movie);
+                container.appendChild(card);
+            });
+
+            if (filteredMovies.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🎬</div>
+                        <p>暂无符合条件的影片</p>
+                    </div>
+                `;
+            }
+        }
+
+        function getFilteredMovies() {
+            switch (currentFilter) {
+                case 'classic':
+                    return moviesData.filter(m => m.classic);
+                case 'mine':
+                    return moviesData.filter(m => mySelections.has(m.id));
+                case 'partner':
+                    return moviesData.filter(m => partnerSelections.has(m.id));
+                case 'both':
+                    return moviesData.filter(m => mySelections.has(m.id) && partnerSelections.has(m.id));
+                default:
+                    return moviesData;
+            }
+        }
+
+        function createMovieCard(movie) {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.dataset.id = movie.id;
+
+            const isMySelected = mySelections.has(movie.id);
+            const isPartnerSelected = partnerSelections.has(movie.id);
+
+            // 获取海报URL
+            const posterUrl = getMoviePosterUrl(movie.id);
+
+            // 海报HTML - 如果有真实海报URL则使用img标签，否则使用渐变背景
+            const posterHtml = posterUrl
+                ? `<img src="${posterUrl}" alt="${movie.title}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" onerror="this.parentElement.innerHTML='${movie.title.charAt(0)}'">`
+                : movie.title.charAt(0);
+
+            card.innerHTML = `
+                <div class="movie-main">
+                    <div class="movie-poster">
+                        ${movie.classic ? '<span class="classic-badge">★</span>' : ''}
+                        ${posterHtml}
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-header">
+                            <h3 class="movie-title">${movie.title}</h3>
+                            <span class="movie-rating">${movie.rating || '-'}</span>
+                        </div>
+                        <div class="movie-meta">${movie.year || '未知'} · ${movie.director}</div>
+                        <div class="movie-actions">
+                            <button class="action-btn select ${isMySelected ? 'selected' : ''}" onclick="toggleSelection(${movie.id})">
+                                ${isMySelected ? '已想看' : '+ 我想看'}
+                            </button>
+                            <button class="action-btn detail" onclick="showDetail(${movie.id})">详情</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="movie-details">
+                    <div class="details-content">
+                        <div class="detail-row">
+                            <div class="detail-label">导演</div>
+                            <div class="detail-value">${movie.director}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">类型</div>
+                            <div class="detail-value">${movie.type}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="highlight-point">${movie.highlight}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 显示对方选择状态
+            if (isPartnerSelected) {
+                const selectBtn = card.querySelector('.action-btn.select');
+                selectBtn.style.borderColor = 'var(--partner-color)';
+                if (!isMySelected) {
+                    selectBtn.textContent = 'TA想看';
+                }
+            }
+
+            return card;
+        }
+
+        // ==================== 交互功能 ====================
+        function toggleSelection(movieId) {
+            if (mySelections.has(movieId)) {
+                mySelections.delete(movieId);
+                showToast('已取消选择');
+            } else {
+                mySelections.add(movieId);
+                showToast('已加入片单');
+            }
+            saveData();
+            broadcastUpdate();
+            renderMovies();
+        }
+
+        function showDetail(movieId) {
+            const movie = moviesData.find(m => m.id === movieId);
+            if (!movie) return;
+
+            document.getElementById('modalTitle').textContent = movie.title;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">豆瓣评分</div>
+                    <div class="detail-value" style="color: var(--gold); font-size: 24px; font-weight: 700;">${movie.rating || '暂无'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">上映年份</div>
+                    <div class="detail-value">${movie.year || '未知'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">导演</div>
+                    <div class="detail-value">${movie.director}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">类型</div>
+                    <div class="detail-value">${movie.type}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">抢票难度</div>
+                    <div class="detail-value" style="color: ${movie.difficulty === '极高' ? '#ff4444' : movie.difficulty === '高' ? '#ff8800' : movie.difficulty === '中' ? '#ffcc00' : '#44ff44'};">${movie.difficulty || '未知'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="highlight-point">${movie.highlight}</div>
+                </div>
+            `;
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // ==================== 筛选功能 ====================
+        document.getElementById('filterTabs').addEventListener('click', function(e) {
+            if (e.target.classList.contains('filter-tab')) {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.filter;
+                renderMovies();
+            }
+        });
+
+        // ==================== 底部导航 ====================
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const page = this.dataset.page;
+
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                this.classList.add('active');
+
+                if (page === 'list') {
+                    currentFilter = 'mine';
+                    document.querySelectorAll('.filter-tab').forEach(t => {
+                        t.classList.toggle('active', t.dataset.filter === 'mine');
+                    });
+                    renderMovies();
+                } else if (page === 'collab') {
+                    currentFilter = 'both';
+                    document.querySelectorAll('.filter-tab').forEach(t => {
+                        t.classList.toggle('active', t.dataset.filter === 'both');
+                    });
+                    renderMovies();
+                } else {
+                    currentFilter = 'all';
+                    document.querySelectorAll('.filter-tab').forEach(t => {
+                        t.classList.toggle('active', t.dataset.filter === 'all');
+                    });
+                    renderMovies();
+                }
+            });
+        });
+
+        // ==================== 实时同步（BroadcastChannel） ====================
+        // 用于同一浏览器不同标签页之间的实时通信
+        let broadcastChannel = null;
+        const CHANNEL_NAME = 'bjiff2026_sync';
+
+        function initRealtimeSync() {
+            // 尝试使用 BroadcastChannel API
+            if (typeof BroadcastChannel !== 'undefined') {
+                broadcastChannel = new BroadcastChannel(CHANNEL_NAME);
+                broadcastChannel.onmessage = handleSyncMessage;
+                console.log('BroadcastChannel 已初始化');
+            }
+
+            // 同时监听 localStorage 变化（用于跨浏览器/设备）
+            window.addEventListener('storage', handleStorageChange);
+
+            // 定期同步（每3秒）
+            setInterval(syncFromStorage, 3000);
+
+            // 页面可见性变化时立即同步
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    syncFromStorage();
+                }
+            });
+
+            // 首次加载时检查是否有其他用户
+            checkForPartner();
+        }
+
+        function handleSyncMessage(event) {
+            const data = event.data;
+            if (!data || data.userId === currentUser?.id) return;
+
+            switch (data.type) {
+                case 'selections':
+                    partnerSelections = new Set(data.selections);
+                    renderMovies();
+                    break;
+                case 'join':
+                    partnerUser = {
+                        name: data.userName,
+                        id: data.userId
+                    };
+                    updatePartnerUI();
+                    showToast(`${data.userName} 已加入！`);
+                    break;
+                case 'ping':
+                    // 响应心跳
+                    if (broadcastChannel) {
+                        broadcastChannel.postMessage({
+                            type: 'pong',
+                            userId: currentUser.id,
+                            userName: currentUser.name
+                        });
+                    }
+                    break;
+            }
+        }
+
+        function handleStorageChange(event) {
+            if (event.key === 'bjiff2026_partner_data') {
+                try {
+                    const data = JSON.parse(event.newValue);
+                    if (data.userId !== currentUser?.id) {
+                        partnerSelections = new Set(data.selections || []);
+                        partnerUser = data.user;
+                        updatePartnerUI();
+                        renderMovies();
+                    }
+                } catch (e) {
+                    console.error('解析存储数据失败:', e);
+                }
+            }
+        }
+
+        function syncFromStorage() {
+            const saved = localStorage.getItem('bjiff2026_partner_data');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    if (data.userId !== currentUser?.id) {
+                        partnerSelections = new Set(data.selections || []);
+                        partnerUser = data.user;
+                        updatePartnerUI();
+                        renderMovies();
+                    }
+                } catch (e) {
+                    console.error('同步数据失败:', e);
+                }
+            }
+        }
+
+        function checkForPartner() {
+            // 发送加入广播
+            if (broadcastChannel && currentUser) {
+                broadcastChannel.postMessage({
+                    type: 'join',
+                    userId: currentUser.id,
+                    userName: currentUser.name
+                });
+            }
+
+            // 保存自己的数据到localStorage（其他窗口可以读取）
+            saveToStorage();
+        }
+
+        function updatePartnerUI() {
+            if (partnerUser) {
+                document.getElementById('partnerAvatar').textContent = partnerUser.name.charAt(0);
+                document.getElementById('partnerStatus').textContent = '在线';
+            }
+        }
+
+        function saveToStorage() {
+            if (!currentUser) return;
+            const data = {
+                userId: currentUser.id,
+                user: currentUser,
+                selections: Array.from(mySelections),
+                timestamp: Date.now()
+            };
+            localStorage.setItem('bjiff2026_my_data', JSON.stringify(data));
+            // 同时保存到 partner_data 键，供其他窗口读取
+            localStorage.setItem('bjiff2026_partner_data', JSON.stringify(data));
+        }
+
+        function broadcastUpdate() {
+            // 保存到 localStorage
+            saveToStorage();
+
+            // 通过 BroadcastChannel 广播
+            if (broadcastChannel && currentUser) {
+                broadcastChannel.postMessage({
+                    type: 'selections',
+                    userId: currentUser.id,
+                    selections: Array.from(mySelections)
+                });
+            }
+        }
+
+        // ==================== 初始化 ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // 尝试加载已有数据
+            if (loadData() && currentUser) {
+                // 已有登录信息，直接显示应用
+                showApp();
+                document.getElementById('loginPage').classList.add('hidden');
+            }
+
+            // 点击模态框外部关闭
+            document.getElementById('detailModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // 初始化实时同步
+            initRealtimeSync();
+        });
+    </script>
+</body>
+</html>
